@@ -152,6 +152,64 @@
       color: var(--header-text);
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
+    .header-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .header-top-actions {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      z-index: 10;
+    }
+    .header-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--panel);
+      color: var(--header-text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .header-nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .header-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--card-bg);
+      color: var(--header-text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.38rem 0.68rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .header-theme-btn:hover {
+      border-color: var(--accent);
+    }
+    .header-theme-logo {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
     .header-logo-wrap {
       max-width: 1400px;
       margin: 0 auto 0.65rem;
@@ -484,6 +542,15 @@
 
     @media (max-width: 768px) {
       header { padding: 0.85rem 0.9rem 0.7rem; }
+      .header-top-actions {
+        position: static;
+        justify-content: flex-end;
+        margin-bottom: 0.55rem;
+        flex-wrap: wrap;
+      }
+      .header-nav-link { padding: 0.34rem 0.6rem; font-size: 0.76rem; }
+      .header-theme-btn { padding: 0.32rem 0.56rem; font-size: 0.76rem; }
+      .header-theme-logo { height: 16px; }
       .header-logo { width: 82px; }
       h1 { font-size: 1.1rem; }
       .subtitle { font-size: 0.76rem; }
@@ -491,10 +558,6 @@
       #sectionSelect { max-width: 130px; font-size: 0.75rem; padding: 0.38rem 0.35rem; }
       #searchInput { font-size: 0.78rem; padding: 0.38rem 0.5rem; }
       .amazon-search-badge { padding: 0 0.5rem; font-size: 0.8rem; }
-      .theme-switcher { padding: 2px 4px 2px 7px; gap: 5px; }
-      .theme-label { font-size: 0.7rem; }
-      .theme-btn { padding: 0.22rem 0.42rem; }
-      .theme-btn-logo { height: 18px; }
     }
 
     main {
@@ -1096,16 +1159,27 @@
 <body>
 
 <header>
-  <div class="header-logo-wrap">
-    <img src="aws-genai-pro-badge.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-genai-pro-badge.png';" alt="AWS Certified Generative AI Developer — Professional (AIP-C01) Badge" class="header-logo" />
-  </div>
-  <div class="header-inner">
-    <div>
-      <h1>AWS Certified Generative AI Developer — Professional (AIP-C01)</h1>
-      <div class="subtitle">Complete Master Study Guide &amp; Architecture Reference • Instant Search • Find the Right Decisive Answers and Eliminate Distractors • <a href="https://github.com/calcomsci/AWS-GenAI-Study-Guide-WIP" target="_blank" rel="noopener noreferrer">Return to Hector Perio's Github</a></div>
+  <div class="header-shell">
+    <div class="header-top-actions">
+      <a href="https://calcomsci.github.io/AWS-GenAI-Practice-Exam/" target="_blank" rel="noopener noreferrer" class="header-nav-link" title="Launch the standalone 75-question AIP-C01 Practice Exam Simulator">
+        Practice Exam ↗
+      </a>
+      <button type="button" id="themeToggleBtn" class="header-theme-btn" onclick="toggleReadingTheme()" aria-label="Toggle Light and Dark Theme" title="Switch White/Black Reading Mode">
+        <img id="themeToggleImg" src="aws-logo-black-text.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-logo-black-text.png';" alt="AWS Logo" class="header-theme-logo" />
+        <span id="themeToggleLabel">Light</span>
+      </button>
     </div>
-  </div>
-  <div class="last-updated-bar">
+
+    <div class="header-logo-wrap">
+      <img src="aws-genai-pro-badge.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-genai-pro-badge.png';" alt="AWS Certified Generative AI Developer — Professional (AIP-C01) Badge" class="header-logo" />
+    </div>
+    <div class="header-inner">
+      <div>
+        <h1>AWS Certified Generative AI Developer — Professional (AIP-C01)</h1>
+        <div class="subtitle">Complete Master Study Guide &amp; Architecture Reference • Instant Search • Find the Right Decisive Answers and Eliminate Distractors • <a href="https://github.com/calcomsci/AWS-GenAI-Study-Guide-WIP" target="_blank" rel="noopener noreferrer">Return to Hector Perio's Github</a></div>
+      </div>
+    </div>
+    <div class="last-updated-bar">
     <span class="last-updated-badge">Last Updated</span>
     <span class="last-updated-text" id="lastUpdatedText"><strong id="lastUpdatedDate">November 17, 2026</strong> • <span id="lastUpdatedSummary">Updated Header Subtitle ("Find the Right Decisive Answers and Eliminate Distractors" + GitHub Link) &amp; Added "Update History ▾" Log</span></span>
     <div class="update-history-wrap" id="updateHistoryWrap">
@@ -1165,9 +1239,10 @@
       </div>
     </div>
   </div>
+  </div>
 </header>
 
-<nav class="sticky-toolbar" aria-label="Study Guide Navigation, Search, and Reading Mode">
+<nav class="sticky-toolbar" aria-label="Study Guide Navigation and Search">
   <div class="sticky-toolbar-inner">
     <div class="amazon-bar-group">
       <select id="sectionSelect" aria-label="Table of Contents" onchange="filterTab(this.value)">
@@ -1187,17 +1262,6 @@
       </select>
       <input type="text" id="searchInput" placeholder="Search concepts, services, distractors..." />
       <div class="amazon-search-badge" aria-hidden="true">🔍</div>
-    </div>
-
-    <a href="https://calcomsci.github.io/AWS-GenAI-Practice-Exam/" target="_blank" rel="noopener noreferrer" class="exam-nav-btn" title="Launch the standalone 75-question AIP-C01 Practice Exam Simulator">
-      75-Q Practice Exam ↗
-    </a>
-
-    <div class="theme-switcher" role="group" aria-label="Reading Background Mode">
-      <span class="theme-label">Theme</span>
-      <button type="button" id="themeToggleBtn" class="theme-btn mode-light" onclick="toggleReadingTheme()" title="White Background with Black Text (Click to switch to Black Background with White Text)">
-        <img id="themeToggleImg" src="aws-logo-black-text.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-logo-black-text.png';" alt="Toggle Reading Theme" class="theme-btn-logo" />
-      </button>
     </div>
   </div>
 </nav>
@@ -3615,6 +3679,7 @@ Which architecture will meet these requirements with the LEAST operational overh
   function setReadingTheme(mode) {
     const btn = document.getElementById('themeToggleBtn');
     const img = document.getElementById('themeToggleImg');
+    const lbl = document.getElementById('themeToggleLabel');
     if (mode === 'dark') {
       document.body.setAttribute('data-theme', 'dark');
       if (btn) {
@@ -3622,6 +3687,7 @@ Which architecture will meet these requirements with the LEAST operational overh
         btn.classList.add('mode-dark');
         btn.title = 'Black Background with White Text (Click to switch to White Background with Black Text)';
       }
+      if (lbl) lbl.textContent = 'Dark';
       if (img) {
         img.onerror = function() {
           this.onerror = null;
@@ -3636,6 +3702,7 @@ Which architecture will meet these requirements with the LEAST operational overh
         btn.classList.add('mode-light');
         btn.title = 'White Background with Black Text (Click to switch to Black Background with White Text)';
       }
+      if (lbl) lbl.textContent = 'Light';
       if (img) {
         img.onerror = function() {
           this.onerror = null;
