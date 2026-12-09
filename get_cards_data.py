@@ -11,7 +11,7 @@ cards = proof_section.split('<div class="topic-card">')[1:]
 
 for idx, c in enumerate(cards, 1):
     title_m = re.search(r'<div class="topic-title">(.*?)</div>', c)
-    img_m = re.search(r'screenshots/(sb-[a-f0-9]+\.png)', c)
+    img_m = re.search(r'screenshots/(sb-[a-f0-9]+\.(?:webp|png))', c)
     caption_m = re.search(r'class="proof-screenshot-caption">(.*?)</div>', c)
     rec_m = re.search(r'class="proof-screenshot-recommend">(.*?)</div>', c)
     
