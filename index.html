@@ -1064,6 +1064,33 @@
       white-space: pre-line;
       margin: 0;
     }
+    .exam-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ff9900;
+      color: #0f1111;
+      border: 1px solid #d97706;
+      border-radius: 7px;
+      padding: 0.44rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+    .exam-nav-btn:hover {
+      background: #e68a00;
+      color: #0f1111;
+      text-decoration: none;
+    }
+    @media (max-width: 768px) {
+      .exam-nav-btn {
+        padding: 0.32rem 0.52rem;
+        font-size: 0.72rem;
+      }
+    }
 </style>
 </head>
 <body>
@@ -1161,6 +1188,10 @@
       <input type="text" id="searchInput" placeholder="Search concepts, services, distractors..." />
       <div class="amazon-search-badge" aria-hidden="true">🔍</div>
     </div>
+
+    <a href="https://calcomsci.github.io/AWS-GenAI-Practice-Exam/" target="_blank" rel="noopener noreferrer" class="exam-nav-btn" title="Launch the standalone 75-question AIP-C01 Practice Exam Simulator">
+      75-Q Practice Exam ↗
+    </a>
 
     <div class="theme-switcher" role="group" aria-label="Reading Background Mode">
       <span class="theme-label">Theme</span>
@@ -3477,6 +3508,23 @@ Which architecture will meet these requirements with the LEAST operational overh
     <h2>10. Resources</h2>
 
     <div class="topic-card">
+      <div class="topic-title">75-Question AIP-C01 Practice Exam Simulator (Timed Exam &amp; Study Modes)</div>
+      <p>Ready to test yourself under full 75-question exam conditions on any device (iPhone, Android, tablet, or desktop)? Launch the standalone companion Practice Exam Simulator built for this study guide.</p>
+
+      <div class="fact" style="margin-top: 1rem;">
+        <span class="label">Companion 75-Question Exam Simulator</span>
+        <p style="margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600;">
+          <a href="https://calcomsci.github.io/AWS-GenAI-Practice-Exam/" target="_blank" rel="noopener noreferrer">Launch AWS AIP-C01 75-Question Practice Exam ↗</a>
+        </p>
+        <ul style="margin-top: 0.4rem; padding-left: 1.35rem; font-size: 0.9rem; line-height: 1.55;">
+          <li><strong>Full Blueprint Coverage:</strong> 75 original, Professional-level scenario questions weighted to all 5 AIP-C01 domains (Domain 1: 23, Domain 2: 20, Domain 3: 15, Domain 4: 9, Domain 5: 8) across single-select, multi-select (Pick TWO / Pick THREE), and sequential ordering formats.</li>
+          <li><strong>Timed Exam &amp; Study Modes:</strong> Take a full 180-minute simulated exam with scaled 100–1000 scoring (750 pass mark) and 5-domain breakdown, or drill by domain with instant option-by-option dissections and distractor strikethrough.</li>
+          <li><strong>Source Repository:</strong> <a href="https://github.com/calcomsci/AWS-GenAI-Practice-Exam" target="_blank" rel="noopener noreferrer">github.com/calcomsci/AWS-GenAI-Practice-Exam</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
       <div class="topic-title">Official AWS Certification Overview, Benefits &amp; Exam Scheduling</div>
       <p>Want to know more about the AWS Certified Generative AI Developer — Professional certification, explore what earning this credential does for your career, or schedule your exam appointment? Use the official AWS training and certification portal below.</p>
 
@@ -3490,7 +3538,7 @@ Which architecture will meet these requirements with the LEAST operational overh
         </p>
         <ul style="margin-top: 0.4rem; padding-left: 1.35rem; font-size: 0.9rem; line-height: 1.55;">
           <li><strong>What's In It For You:</strong> Validates premier professional-level competence in architecting, engineering, and deploying production-grade Generative AI applications on AWS—including foundation model fine-tuning and evaluation, complex Retrieval-Augmented Generation (RAG) pipelines, multi-agent orchestration, Bedrock Guardrails, and enterprise governance. It sets you apart as an elite builder capable of delivering secure, cost-optimized GenAI solutions.</li>
-          <li><strong>Exam Guide &amp; Prerequisites:</strong> Download the official exam guide, domain weighting (Domain 1: FM Architecture &amp; Selection, Domain 2: RAG, Domain 3: Fine-Tuning &amp; Adaptation, Domain 4: Orchestration &amp; Integration, Domain 5: Security, Compliance &amp; Operational Excellence), and recommended 2+ years of AWS hands-on experience.</li>
+          <li><strong>Exam Guide &amp; Prerequisites:</strong> Download the official exam guide, domain weighting (Domain 1: FM Integration, Data Management &amp; Compliance — 31%, Domain 2: Implementation &amp; Integration — 26%, Domain 3: AI Safety, Security &amp; Governance — 20%, Domain 4: Operational Efficiency &amp; Optimization — 12%, Domain 5: Testing, Validation &amp; Troubleshooting — 11%), and recommended 2+ years of AWS hands-on experience.</li>
           <li><strong>Exam Scheduling:</strong> Direct access to schedule your test session with Pearson VUE—choose between an online proctored exam (from home or office via OnVUE) or at an accredited in-person testing center worldwide.</li>
         </ul>
       </div>
