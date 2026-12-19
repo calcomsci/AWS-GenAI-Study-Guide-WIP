@@ -1277,7 +1277,7 @@
     <div class="topic-card">
       <div class="topic-title">Exam Strategy &amp; Core Rules</div>
       <h3>"Cut the Crap" Answer Elimination Method</h3>
-            <p><strong>What "Cut the Crap" Means:</strong> Every AWS AIP-C01 question surrounds the right answer(s) with <strong>3 wrong answers (distractors)</strong> designed to mislead candidates—whether it is a standard 4-choice question (<strong>1 right answer, 3 distractors</strong>) or a 5-choice "Select TWO" question (<strong>2 right answers, 3 distractors</strong>). "Cut the Crap" means eliminating <strong>all 3 distractors</strong> so candidates can decisively select the right answer(s) without second-guessing—by verifying <em>constraint fit, architectural boundaries, and requirement completeness</em>.</p>
+            <p><strong>What "Cut the Crap" Means:</strong> Every AWS AIP-C01 multiple-choice question surrounds the right answer(s) with <strong>3 wrong answers (distractors)</strong> designed to mislead candidates—whether it is a standard 4-choice question (<strong>1 right answer, 3 distractors</strong>), a 5-choice "Select TWO" question (<strong>2 right answers, 3 distractors</strong>), or a 6-choice "Select THREE" question (<strong>3 right answers, 3 distractors</strong>). "Cut the Crap" means eliminating <strong>all 3 distractors</strong> so candidates can decisively select the right answer(s) without second-guessing—by verifying <em>constraint fit, architectural boundaries, and requirement completeness</em>.</p>
             <ul>
               <li><strong>Step 1 (Reverse-Read):</strong> Read the final sentence first to lock onto the exact binding constraint (least operational overhead, cost optimization, latency, governance/compliance, or root-cause diagnosis) and note whether the question requires 1 or 2 answers.</li>
               <li><strong>Step 2 (Cut the Obvious Distractors):</strong> Eliminate the obvious distractors immediately—options operating at the wrong architectural layer, relying on fabricated service capabilities, or optimizing for the opposite tradeoff.</li>
@@ -2335,8 +2335,8 @@ Which architecture will meet these requirements with the LEAST operational overh
     <div class="topic-card">
       <div class="topic-title">Multi-Select Mastery &amp; Advanced Pairing Techniques (Pick Two / Pick Three)</div>
       <div class="fact">
-            <span class="label">The Mathematical Reality &amp; Double-Trap</span>
-            <strong>5-choice "Select Two" questions have 10 possible pairs (<code>C(5,2) = 10</code>).</strong> Guessing blind yields only a 10% chance (vs. 25% on single-select), and AWS awards <strong>zero partial credit</strong>. AWS intentionally includes options that are individually true statements about AWS, but only solve <em>half</em> the scenario or duplicate the other selected answer. A senior engineer must pair two complementary capabilities that jointly satisfy every scenario constraint without functional overlap.
+            <span class="label">The Mathematical Reality &amp; Double/Triple-Trap</span>
+            <strong>5-choice "Select Two" questions have 10 possible pairs (<code>C(5,2) = 10</code>, 10% blind guess), and 6-choice "Select Three" questions have 20 possible triplets (<code>C(6,3) = 20</code>, 5% blind guess)</strong>—and AWS awards <strong>zero partial credit</strong>. Notice the hidden constant: both formats still contain <strong>exactly 3 distractors</strong>. AWS intentionally mixes in options that sound plausible on their own or belong to unrelated AWS services ("alphabet soup" distractors). Candidates must eliminate all 3 distractors and assemble non-overlapping capabilities that jointly cover every requirement in the stem.
           </div>
 
           <h3>The Split-Constraint Principle (The Core Pairing Secret)</h3>
@@ -2347,7 +2347,7 @@ Which architecture will meet these requirements with the LEAST operational overh
           </ul>
           <div class="formula">The Two-Requirement Rule: One correct answer solves Requirement A; the second correct answer solves Requirement B. If you pick two answers that both address Requirement A (e.g., two caching layers or two chunking settings), you have left Requirement B completely unresolved. Your pair fails.</div>
 
-          <h3>The 6 Common Complementary Answer Pairs</h3>
+          <h3>The 7 Common Complementary Answer Pairs (Select TWO)</h3>
           <table>
             <thead>
               <tr>
@@ -2413,6 +2413,56 @@ Which architecture will meet these requirements with the LEAST operational overh
           </div>
 
           <div class="warning"><strong>Multi-Select Trap Signatures:</strong> (1) The "Same-Service" False Pair: assuming two options belong together simply because both name "Bedrock Knowledge Bases". (2) The "Mirror Distractor" Mirage: agonizing between two identical-sounding API methods when neither (or only one) is in the true pair. (3) Over-indexing on one layer: picking two retrieval options when the stem asked for retrieval + output PII safety.</div>
+
+          <hr style="border: 0; border-top: 1px solid var(--divider); margin: 1.5rem 0;" />
+
+          <h3>Mastering 6-Choice "Select THREE" Questions (The Triplet Framework)</h3>
+          <p>6-choice <strong>Select THREE</strong> questions look intimidating because <code>C(6,3) = 20</code> drops blind guessing to 5%. In practice, they are often <strong>easier</strong> to solve systematically than Select TWO questions because <strong>half of the choices (3 of 6) are distractors</strong> and the stem almost always maps 1-to-1 onto three separate architectural pillars.</p>
+
+          <div class="formula">
+            <strong>The Three-Slot Rule (1-to-1 Pillar Mapping):</strong><br />
+            1. <strong>Extract the 3 Slots:</strong> Scan the stem for three distinct requirements—often explicitly numbered <em>(1), (2), (3)</em> or split across three separate layers (for example: <em>Data Snapshots + Schema/Access Control + Immutable Audit Log</em>, or <em>IaC Repeatability + Version Isolation + Automated Regression Gates</em>).<br />
+            2. <strong>Cut the 3 "Alphabet Soup" Distractors First:</strong> Cross out any AWS service doing a completely unrelated job (e.g., S3 Transfer Acceleration for data lineage, Bedrock Prompt Caching for training provenance, or ElastiCache for long-term compliance logs). Eliminating the 3 distractors immediately leaves the exact 3 winners.<br />
+            3. <strong>Verify 1 Option Per Slot (Zero Double-Booking):</strong> Confirm that Winner #1 uniquely solves Slot 1, Winner #2 uniquely solves Slot 2, and Winner #3 uniquely solves Slot 3. If two chosen answers solve the same slot, one slot was left uncovered and the answer scores zero.
+          </div>
+
+          <h3>4 Classic AIP-C01 "Select THREE" Triplets</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Triplet Pattern</th>
+                <th>Slot 1</th>
+                <th>Slot 2</th>
+                <th>Slot 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Data Lineage, Governance &amp; Audit</strong></td>
+                <td><strong>S3 Versioning + S3 Object Lock</strong> (exact point-in-time immutable dataset snapshots)</td>
+                <td><strong>AWS Glue Data Catalog + Lake Formation</strong> (centralized schema &amp; table/column/row access control)</td>
+                <td><strong>AWS CloudTrail</strong> (S3 data events + Bedrock/SageMaker management events to a locked audit bucket)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Production GenAI CI/CD</strong></td>
+                <td><strong>AWS CDK / CloudFormation (IaC)</strong> (repeatable multi-account dev/staging/prod deployments)</td>
+                <td><strong>Immutable Prompt &amp; Guardrail Versions</strong> (pin numbered versions—never <code>DRAFT</code>—in production)</td>
+                <td><strong>Automated Evaluation Regression Gates</strong> (Bedrock Model Evaluation / golden test suite in CI/CD before traffic shift)</td>
+              </tr>
+              <tr>
+                <td><strong>3. Zero-Trust Defense-in-Depth</strong></td>
+                <td><strong>AWS PrivateLink VPC Endpoints</strong> (private network path with endpoint policies, zero internet egress)</td>
+                <td><strong>AWS KMS Customer Managed Keys (CMK)</strong> (customer-controlled encryption, rotation, &amp; instant revocation)</td>
+                <td><strong>IAM Least Privilege + SCP Allow-List</strong> (restrict model ARNs &amp; enforce guardrail condition keys)</td>
+              </tr>
+              <tr>
+                <td><strong>4. Full-Stack GenAI Observability</strong></td>
+                <td><strong>Amazon CloudWatch Metrics &amp; Alarms</strong> (latency, token usage, &amp; throttling thresholds)</td>
+                <td><strong>AWS X-Ray / OpenTelemetry Tracing</strong> (isolate bottlenecks across API Gateway, Lambda, vector DB, &amp; Bedrock)</td>
+                <td><strong>Bedrock Invocation Logging / Agent Trace</strong> (capture operational telemetry &amp; step-by-step reasoning traces)</td>
+              </tr>
+            </tbody>
+          </table>
     </div>
   </section>
 
@@ -3360,7 +3410,7 @@ Which architecture will meet these requirements with the LEAST operational overh
     </div>
     <div class="topic-card">
       <div class="topic-title">Domains 1–5: Master Keyword &amp; Distractor Elimination Table</div>
-      <p><strong>The "Cut the Crap" Answer Elimination Method:</strong> Whether answering a 4-choice question (1 right answer, 3 distractors) or a 5-choice "Select TWO" question (2 right answers, 3 distractors), candidates should identify the binding operational constraint in the final sentence, lock onto the target AWS mechanism(s), and eliminate all 3 distractors.</p>
+      <p><strong>The "Cut the Crap" Answer Elimination Method:</strong> Whether answering a 4-choice question (1 right answer, 3 distractors), a 5-choice "Select TWO" question (2 right answers, 3 distractors), or a 6-choice "Select THREE" question (3 right answers, 3 distractors), candidates should identify the binding operational constraint(s) in the stem, map each requirement to its target AWS mechanism, and eliminate all 3 distractors.</p>
           <table>
             <thead>
         <tr>
