@@ -1419,7 +1419,7 @@
     </div>
     <div class="topic-card">
       <div class="topic-title">Final Pass (Quick Summary of the "Cut the Crap" Method)</div>
-      <p>Use this 5-step recap at the end of Page 1 to lock in the method before moving into the question-dissection framework (<strong>Section 1B</strong>), the 20 official Skill Builder question dissections (<strong>Section 1C</strong>), and the architectural reference tables across the rest of the guide:</p>
+      <p>Use this 5-step recap at the end of Page 1 to lock in the method before moving into the question-dissection framework (<strong>Section 1B</strong>), the step-by-step question dissections (<strong>Section 1C</strong>), and the architectural reference tables across the rest of the guide:</p>
       <ol>
         <li><strong>Read the final sentence and identify the constraint:</strong> Lock onto the binding condition first—for example, <em>"LEAST / MINIMAL operational overhead"</em> immediately filters your focus toward <strong>Tier 1 Native Bedrock capabilities</strong> and <strong>Tier 2 Serverless keywords</strong> (<code>AWS Lambda</code>, <code>Step Functions</code>, <code>API Gateway</code>, <code>SQS</code>, <code>S3</code>) while cutting heavy infrastructure.</li>
         <li><strong>Classify the workload:</strong> Identify whether the problem lives in <strong>model, retrieval, state, security, cost, or operations</strong>.</li>
@@ -1530,13 +1530,13 @@
           </tr>
         </tbody>
       </table>
-      <div class="formula"><strong>Self-Sufficient Takeaway:</strong> Even when you encounter unfamiliar metric dimensions or API parameters on exam day, reading the final payoff clause of each option (Pattern 1), checking whether the tool is offline vs. live runtime (Pattern 2), checking what facts the stem already gave you (Pattern 3), and matching telemetry depth (Pattern 4) will expose all 3 distractors. See <strong>Section 1C (Proof This Guide Works)</strong> below to watch these exact rules solve every official Skill Builder question without fail.</div>
+      <div class="formula"><strong>Self-Sufficient Takeaway:</strong> Even when you encounter unfamiliar metric dimensions or API parameters on exam day, reading the final payoff clause of each option (Pattern 1), checking whether the tool is offline vs. live runtime (Pattern 2), checking what facts the stem already gave you (Pattern 3), and matching telemetry depth (Pattern 4) will expose all 3 distractors. See <strong>Section 1C (Proof This Guide Works)</strong> below to watch these exact rules solve every dissected exam question (Single-Select, Select TWO, Select THREE, and Ordering) without fail.</div>
     </div>
   </section>
 
   <!-- ==================== TAB: 1C. Proof This Guide Works ==================== -->
   <section data-section="proof" class="searchable-section">
-    <h2>1C. Proof This Guide Works (Official Skill Builder Question-by-Question Dissection)</h2>
+    <h2>1C. Proof This Guide Works (Question-by-Question Dissection Bank)</h2>
 
     <div class="topic-card">
       <div class="topic-title">Adding Source Lineage for Content Credibility Verification (AWS Glue Data Catalog + Output Metadata Tagging — Select TWO)</div>
@@ -2325,6 +2325,49 @@ Which architecture will meet these requirements with the LEAST operational overh
 
         <div class="proof-rule-line">
           <strong>How the Guide Proves This:</strong> By applying <strong>Section 6 (Sequential Model Evaluation & Production Replacement Pipeline) & Section 1B (Pattern 2: Lifecycle Timing & Data-Flow Dependency)</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">Data Lineage, Governance &amp; Auditability for Training and RAG Corpora (S3 Versioning + Glue Data Catalog / Lake Formation + CloudTrail — Select THREE)</div>
+
+      <div class="proof-question-box">
+        <div class="proof-question-label">AIP-C01 Practice Exam Question (6-Choice Select THREE):</div>
+
+        <p class="proof-question-text">A regulated European bank is building an enterprise GenAI data platform for both custom FM fine-tuning and RAG Knowledge Bases. External auditors require verifiable proof of (1) exact point-in-time dataset snapshots used for every training or indexing run, (2) centralized schema cataloging with fine-grained table/column access controls across data lake tables, and (3) an immutable audit log of every identity that read, modified, or trained on sensitive S3 datasets. Which THREE AWS capabilities should the architect combine? (Select THREE.)</p>
+
+        <div class="proof-thumb-preview">
+          <button type="button" class="proof-thumb-btn" onclick="openLightbox('screenshots/pe-q12-select3.webp', 'AIP-C01 Practice Exam Question Screenshot — Select THREE (Data Lineage, Governance &amp; Auditability)')" title="Click to view full question">
+            <img src="screenshots/pe-q12-select3.webp" alt="AIP-C01 Select THREE Question — Data Lineage, Governance &amp; Auditability with S3 Versioning, Glue Data Catalog / Lake Formation, and CloudTrail" class="proof-thumb-img" loading="lazy" />
+            <span class="proof-thumb-caption">🔍 Click to view full question</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="proof-dissection-block">
+        <div class="proof-answer-line">
+          <strong>Official Verified Answer:</strong>
+          <span class="proof-pill-correct">Option A, Option C, and Option F</span>
+        </div>
+
+        <div class="proof-clues-box">
+          <strong>Guided Three-Slot Roadmap (How to Lock onto All 3 Answers Fast):</strong>
+          The stem explicitly numbers three separate architectural slots: <strong>Slot 1</strong> (<em>exact point-in-time dataset snapshots</em>) &rarr; immutable S3 object versioning / Object Lock (<strong>Option A</strong>); <strong>Slot 2</strong> (<em>centralized schema cataloging + fine-grained table/column access controls</em>) &rarr; AWS Glue Data Catalog + AWS Lake Formation (<strong>Option C</strong>); <strong>Slot 3</strong> (<em>immutable audit log of every identity that read, modified, or trained</em>) &rarr; AWS CloudTrail S3 data events + Bedrock/SageMaker management events to a locked S3 bucket (<strong>Option F</strong>). Meanwhile, <strong>Options B, D, and E</strong> are classic "alphabet soup" distractors using completely unrelated AWS services (Transfer Acceleration, Prompt Caching, and in-memory ElastiCache) that fail the functional job check on sight.
+        </div>
+
+        <div class="proof-options-heading">Step-by-Step Systematic Option Dissection &amp; Elimination:</div>
+        <ul class="proof-options-list">
+          <li class="proof-option-item correct"><strong>✅ Option A (CORRECT — Solves Slot 1): Enable Amazon S3 Versioning (and S3 Object Lock where WORM retention is mandated) on raw and curated dataset buckets so every customization or ingestion job pins exact immutable object versions.</strong> Guarantees auditors can reproduce the exact point-in-time dataset snapshot consumed by any past fine-tuning job or Knowledge Base sync.</li>
+          <li class="proof-option-item eliminate"><strong>❌ Option B (ELIMINATE — Wrong-Layer "Alphabet Soup" Distractor):</strong> Enable Amazon S3 Transfer Acceleration on the curated training buckets to verify cryptographic data lineage. Transfer Acceleration uses CloudFront edge locations to speed up long-distance S3 uploads—it provides zero data lineage, snapshotting, or cryptographic provenance.</li>
+          <li class="proof-option-item correct"><strong>✅ Option C (CORRECT — Solves Slot 2): Register curated data lake tables in the AWS Glue Data Catalog and enforce fine-grained database, table, column, and row permissions through AWS Lake Formation.</strong> Directly fulfills centralized schema cataloging paired with granular column- and row-level governance across enterprise data lake tables.</li>
+          <li class="proof-option-item eliminate"><strong>❌ Option D (ELIMINATE — Wrong-Layer "Alphabet Soup" Distractor):</strong> Enable Amazon Bedrock Prompt Caching so the service records which source records trained each custom model. Prompt Caching lowers inference latency and input token cost by temporarily caching repeated prompt prefixes—it does not record training dataset provenance or audit logs.</li>
+          <li class="proof-option-item eliminate"><strong>❌ Option E (ELIMINATE — Wrong-Layer "Alphabet Soup" Distractor):</strong> Store all training JSONL files in Amazon ElastiCache for Valkey to maintain long-term compliance audit trails. ElastiCache is a volatile in-memory key-value cache built for microsecond application lookups, not durable long-term compliance storage or audit logging.</li>
+          <li class="proof-option-item correct"><strong>✅ Option F (CORRECT — Solves Slot 3): Enable AWS CloudTrail S3 data events alongside Bedrock and SageMaker management events delivered to a locked, centralized audit S3 bucket.</strong> Captures an immutable, tamper-evident record of every IAM principal that read/modified S3 dataset objects (S3 data events) or launched training/ingestion jobs (Bedrock/SageMaker management events).</li>
+        </ul>
+
+        <div class="proof-rule-line">
+          <strong>How the Guide Proves This:</strong> By applying <strong>Section 2 (Mastering 6-Choice "Select THREE" Questions — The Three-Slot Rule &amp; Triplet #1: Data Lineage, Governance &amp; Audit)</strong>, <strong>Section 1 ("Cut the Crap" 3-Distractor Constant)</strong>, and <strong>Section 8 (AWS Glue Data Catalog &amp; CloudTrail Governance)</strong>.
         </div>
       </div>
     </div>
