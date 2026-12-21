@@ -3844,6 +3844,26 @@ Which architecture will meet these requirements with the LEAST operational overh
     });
   });
 
+  (function applyInitialSearchQuery() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qParam = (params.get('q') || '').trim();
+      const input = document.getElementById('searchInput');
+      if (!qParam || !input) return;
+      input.value = qParam;
+      input.dispatchEvent(new Event('input'));
+      requestAnimationFrame(() => {
+        const firstMatch = Array.from(document.querySelectorAll('.topic-card')).find(el => el.style.display !== 'none');
+        if (firstMatch) {
+          const toolbar = document.querySelector('.sticky-toolbar');
+          const offset = toolbar ? toolbar.offsetHeight + 16 : 72;
+          const top = firstMatch.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+      });
+    } catch (_) {}
+  })();
+
   function toggleUpdateHistory(event) {
     if (event) event.stopPropagation();
     const dropdown = document.getElementById('updateHistoryDropdown');
