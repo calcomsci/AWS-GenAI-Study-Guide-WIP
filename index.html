@@ -65,6 +65,63 @@
       --switcher-text: #0f1111;
     }
 
+    /* Pearson VUE Low-Glare Accessibility Preset: Black on Light Yellow (Cream) */
+    body[data-theme="cream"] {
+      --bg: #ece3c8;
+      --panel: #fdf7e2;
+      --panel-alt: #f6edd0;
+      --card-bg: #f6edd0;
+      --border: #c9bc95;
+      --divider: #dfd4b3;
+      --text: #1a1710;
+      --heading: #120f08;
+      --muted: #574e38;
+      --accent: #005885;
+      --accent-bright: #d97706;
+      --green: #0a6e4b;
+      --green-bg: rgba(10, 110, 75, 0.11);
+      --red: #b91c1c;
+      --red-bg: rgba(185, 28, 28, 0.09);
+      --amber: #b45309;
+      --amber-bg: rgba(217, 119, 6, 0.14);
+      --purple: #4f46e5;
+      --purple-bg: rgba(79, 70, 229, 0.1);
+      --fact-bg: #f2ebd2;
+      --fact-border: #c4b589;
+      --fact-left: #005885;
+      --warn-bg: #f9e6e0;
+      --warn-border: #e5b8ad;
+      --formula-bg: #f7ecc7;
+      --formula-border: #d9c37a;
+      --table-th-bg: #eee4c4;
+      --table-th-text: #120f08;
+      --table-stripe: rgba(120, 95, 30, 0.05);
+      --code-bg: #eee4c4;
+      --code-text: #00476b;
+      --topic-badge-bg: #f5e6bf;
+      --topic-badge-border: #d4b46a;
+      --topic-badge-text: #92400e;
+      --shadow-card: 0 2px 6px rgba(45, 35, 10, 0.09);
+      --header-bg: #fdf7e2;
+      --header-border: #c9bc95;
+      --header-text: #1a1710;
+      --header-subtitle: #4a422e;
+      --header-logo-shadow: drop-shadow(0 3px 8px rgba(45, 35, 10, 0.18));
+      --updated-date-color: #b45309;
+      --toolbar-bg: #f6edd0;
+      --toolbar-border: #c9bc95;
+      --toolbar-shadow: 0 4px 12px rgba(45, 35, 10, 0.09);
+      --select-bg: #faf3dc;
+      --select-hover-bg: #e7dbb6;
+      --select-border: #c5b78d;
+      --input-bg: #fdf7e2;
+      --input-text: #1a1710;
+      --input-placeholder: #6b6147;
+      --switcher-bg: #f6edd0;
+      --switcher-border: #c9bc95;
+      --switcher-text: #1a1710;
+    }
+
     /* Reader Option: Black Background & White Text */
     body[data-theme="dark"] {
       --bg: #05070b;
@@ -1167,7 +1224,7 @@
       <a href="https://calcomsci.github.io/AWS-GenAI-Practice-Exam/" target="_blank" rel="noopener noreferrer" class="header-nav-link" title="Launch the standalone 75-question AIP-C01 Practice Exam Simulator">
         Practice Exam ↗
       </a>
-      <button type="button" id="themeToggleBtn" class="header-theme-btn" onclick="toggleReadingTheme()" aria-label="Toggle Light and Dark Theme" title="Switch White/Black Reading Mode">
+      <button type="button" id="themeToggleBtn" class="header-theme-btn" onclick="toggleReadingTheme()" aria-label="Cycle Light, Cream, and Dark Themes" title="Cycle Color Theme: Light (Black on White) → Cream (Black on Light Yellow) → Dark (White on Dark)">
         <img id="themeToggleImg" src="aws-logo-black-text.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-logo-black-text.png';" alt="AWS Logo" class="header-theme-logo" />
         <span id="themeToggleLabel">Light</span>
       </button>
@@ -3678,7 +3735,8 @@ Which architecture will meet these requirements with the LEAST operational overh
         </p>
         <ul style="margin-top: 0.4rem; padding-left: 1.35rem; font-size: 0.9rem; line-height: 1.55;">
           <li><strong>Full Blueprint Coverage:</strong> 75 original, Professional-level scenario questions weighted to all 5 AIP-C01 domains (Domain 1: 23, Domain 2: 20, Domain 3: 15, Domain 4: 9, Domain 5: 8) across single-select, multi-select (Pick TWO / Pick THREE), and sequential ordering formats.</li>
-          <li><strong>Timed Exam &amp; Study Modes:</strong> Take a full 180-minute simulated exam with scaled 100–1000 scoring (750 pass mark) and 5-domain breakdown, or drill by domain with instant option-by-option dissections and distractor strikethrough.</li>
+          <li><strong>Pearson VUE Exam Interface &amp; Muscle Memory:</strong> Emulates the real Pearson VUE delivery shell with top/bottom navigation bars, <code>03:00:00</code> countdown clock (with hide/show toggle), 2-minute per-question pace timer (yellow at 1:00, red at 2:00+), text <strong>Highlighter</strong> (<code>Alt+H</code>), right-click option <strong>Strikethrough</strong>, OnVUE-style digital <strong>Scratchpad</strong> (<code>Alt+W</code>), upper-right <strong>Flag for Review</strong> (<code>Alt+F</code>), <strong>Item Review</strong> table, and Light / Cream (Black on Light Yellow) / Dark color presets.</li>
+          <li><strong>Timed Exam &amp; Study ("Training Wheels") Modes:</strong> Take a full 180-minute simulated exam with scaled 100–1000 scoring (750 pass mark) and 5-domain breakdown, or drill by domain with toggleable Keyword Hints, 3-step Socratic hints linking directly into this Study Guide, Emergency Reveal, Copy/Screenshot/Share tools, and full option-by-option dissections.</li>
           <li><strong>Source Repository:</strong> <a href="https://github.com/calcomsci/AWS-GenAI-Practice-Exam" target="_blank" rel="noopener noreferrer">github.com/calcomsci/AWS-GenAI-Practice-Exam</a></li>
         </ul>
       </div>
@@ -3772,16 +3830,19 @@ Which architecture will meet these requirements with the LEAST operational overh
       closeLightbox();
     }
   });
-  function setReadingTheme(mode) {
+  const THEME_STORAGE_KEY = 'aip_c01_theme';
+
+  function setReadingTheme(mode, persist = true) {
+    const normalized = (mode === 'dark' || mode === 'cream') ? mode : 'light';
     const btn = document.getElementById('themeToggleBtn');
     const img = document.getElementById('themeToggleImg');
     const lbl = document.getElementById('themeToggleLabel');
-    if (mode === 'dark') {
+    if (normalized === 'dark') {
       document.body.setAttribute('data-theme', 'dark');
       if (btn) {
-        btn.classList.remove('mode-light');
+        btn.classList.remove('mode-light', 'mode-cream');
         btn.classList.add('mode-dark');
-        btn.title = 'Black Background with White Text (Click to switch to White Background with Black Text)';
+        btn.title = 'White on Dark — Click to switch to Light (Black on White)';
       }
       if (lbl) lbl.textContent = 'Dark';
       if (img) {
@@ -3791,12 +3852,27 @@ Which architecture will meet these requirements with the LEAST operational overh
         };
         img.src = 'aws-logo-white-text.png';
       }
+    } else if (normalized === 'cream') {
+      document.body.setAttribute('data-theme', 'cream');
+      if (btn) {
+        btn.classList.remove('mode-light', 'mode-dark');
+        btn.classList.add('mode-cream');
+        btn.title = 'Black on Light Yellow (Cream) — Click to switch to Dark (White on Black)';
+      }
+      if (lbl) lbl.textContent = 'Cream';
+      if (img) {
+        img.onerror = function() {
+          this.onerror = null;
+          this.src = 'https://raw.githubusercontent.com/calcomsci/AWS-GenAI-Study-Guide-WIP/main/aws-logo-black-text.png';
+        };
+        img.src = 'aws-logo-black-text.png';
+      }
     } else {
       document.body.removeAttribute('data-theme');
       if (btn) {
-        btn.classList.remove('mode-dark');
+        btn.classList.remove('mode-dark', 'mode-cream');
         btn.classList.add('mode-light');
-        btn.title = 'White Background with Black Text (Click to switch to Black Background with White Text)';
+        btn.title = 'Black on White (Light) — Click to switch to Cream (Black on Light Yellow)';
       }
       if (lbl) lbl.textContent = 'Light';
       if (img) {
@@ -3807,12 +3883,26 @@ Which architecture will meet these requirements with the LEAST operational overh
         img.src = 'aws-logo-black-text.png';
       }
     }
+    if (persist) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, normalized); } catch (_) {}
+    }
   }
 
   function toggleReadingTheme() {
-    const isDark = document.body.getAttribute('data-theme') === 'dark';
-    setReadingTheme(isDark ? 'light' : 'dark');
+    const current = document.body.getAttribute('data-theme') || 'light';
+    const order = ['light', 'cream', 'dark'];
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    setReadingTheme(next, true);
   }
+
+  (function restoreSavedReadingTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark' || saved === 'cream' || saved === 'light') {
+        setReadingTheme(saved, false);
+      }
+    } catch (_) {}
+  })();
 
   function filterTab(category) {
     document.querySelectorAll('main > section').forEach(sec => {
