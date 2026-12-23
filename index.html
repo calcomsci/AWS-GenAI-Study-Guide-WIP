@@ -8,14 +8,19 @@
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <style>
-    /* Default Theme: White Background & Black Text (Amazon Shopping Default) */
+    /* Default Theme: White Background & Black Text (Matches Pearson VUE + Vibrant AWS Practice Exam) */
     :root {
-      --bg: #eaeded;
+      --pv-blue: #006699;
+      --pv-blue-dark: #004e75;
+      --pv-blue-border: #003e5e;
+      --pv-toolbar-bg: #e6eef3;
+      --pv-toolbar-border: #b5c6d4;
+      --bg: #e7ecef;
       --panel: #ffffff;
       --panel-alt: #ffffff;
       --card-bg: #f8fafc;
-      --border: #d5d9d9;
-      --divider: #e5e7eb;
+      --border: #c5d1dc;
+      --divider: #dde5ec;
       --text: #0f1111;
       --heading: #0f1111;
       --muted: #4b5563;
@@ -26,19 +31,19 @@
       --red: #cc0c39;
       --red-bg: rgba(204, 12, 57, 0.08);
       --amber: #c45500;
-      --amber-bg: rgba(255, 153, 0, 0.12);
-      --purple: #6b21a8;
-      --purple-bg: rgba(107, 33, 168, 0.1);
-      --fact-bg: #f0f9ff;
-      --fact-border: #bae6fd;
+      --amber-bg: rgba(255, 153, 0, 0.14);
+      --purple: #6366f1;
+      --purple-bg: rgba(99, 102, 241, 0.1);
+      --fact-bg: #eef9fc;
+      --fact-border: #9ad7e6;
       --fact-left: #007185;
       --warn-bg: #fff1f2;
       --warn-border: #fecdd3;
       --formula-bg: #fffbeb;
       --formula-border: #fde68a;
-      --table-th-bg: #f3f4f6;
-      --table-th-text: #0f1111;
-      --table-stripe: #f9fafb;
+      --table-th-bg: #e6eef3;
+      --table-th-text: #0b1620;
+      --table-stripe: #f8fafc;
       --code-bg: #f1f5f9;
       --code-text: #b45309;
       --topic-badge-bg: #fff7ed;
@@ -67,6 +72,11 @@
 
     /* Pearson VUE Low-Glare Accessibility Preset: Black on Light Yellow (Cream) */
     body[data-theme="cream"] {
+      --pv-blue: #005885;
+      --pv-blue-dark: #004266;
+      --pv-blue-border: #003452;
+      --pv-toolbar-bg: #f0e6c7;
+      --pv-toolbar-border: #c5b78d;
       --bg: #ece3c8;
       --panel: #fdf7e2;
       --panel-alt: #f6edd0;
@@ -124,7 +134,12 @@
 
     /* Reader Option: Black Background & White Text */
     body[data-theme="dark"] {
-      --bg: #05070b;
+      --pv-blue: #0b5a82;
+      --pv-blue-dark: #084463;
+      --pv-blue-border: #053149;
+      --pv-toolbar-bg: #121c27;
+      --pv-toolbar-border: #2a3c4f;
+      --bg: #080d14;
       --panel: #0d121a;
       --panel-alt: #131b26;
       --card-bg: #0d121a;
@@ -471,15 +486,16 @@
       font-weight: 600;
     }
 
-    /* Sticky Menu Bar (Theme-Aware: White w/ Black Text or Black w/ White Text) */
+    /* Sticky Menu Bar (Pearson VUE Blue Structural Bar + Vibrant AWS Orange Search Accent) */
     .sticky-toolbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--toolbar-bg);
-      border-bottom: 1px solid var(--toolbar-border);
-      padding: 0.5rem 1rem;
-      box-shadow: var(--toolbar-shadow);
+      background: linear-gradient(90deg, var(--pv-blue) 0%, #007185 100%);
+      border-top: 1px solid var(--pv-blue-border);
+      border-bottom: 2px solid var(--accent-bright);
+      padding: 0.55rem 1rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
       transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .sticky-toolbar-inner {
@@ -628,32 +644,37 @@
       gap: 1.75rem;
     }
 
-    /* Uniform, Consistent Enclosing Border for Every Section (Matching Search Bar) */
+    /* Pearson VUE Window-Style Sections (Matching Practice Exam Delivery Windows + Vibrant AWS Accents) */
     section {
       background: var(--panel);
-      border: 2px solid #ff9900;
-      border-radius: 10px;
-      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0 1.4rem 1.4rem;
       box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
 
     section > h2 {
-      font-size: 1.3rem;
-      color: var(--heading);
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--divider);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--pv-blue) 0%, #007185 100%);
+      margin: 0 -1.4rem 1.25rem;
+      padding: 0.72rem 1.4rem;
+      border-bottom: 2px solid var(--accent-bright);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      letter-spacing: 0.01em;
     }
 
     .topic-card {
       background: var(--panel-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
+      border-left: 3px solid var(--pv-blue);
+      border-radius: 4px;
+      padding: 1.2rem 1.25rem;
+      margin-bottom: 1.2rem;
     }
     .topic-card:last-child {
       margin-bottom: 0;
