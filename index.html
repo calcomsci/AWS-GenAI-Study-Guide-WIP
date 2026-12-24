@@ -1346,7 +1346,7 @@
     </div>
     <div class="last-updated-bar">
     <span class="last-updated-badge">Last Updated</span>
-    <span class="last-updated-text" id="lastUpdatedText"><strong id="lastUpdatedDate">December 23, 2026</strong> • <span id="lastUpdatedSummary">Rebuilt Section 1D with Question Screenshot + Hint 1/2 Alignment Table &amp; Standardized Entire Guide to Objective Third-Person Voice</span></span>
+    <span class="last-updated-text" id="lastUpdatedText"><strong id="lastUpdatedDate">December 23, 2026</strong> • <span id="lastUpdatedSummary">Added Section 1E: Dissecting the AWS Developer Professional Question: Choose Two Answers</span></span>
     <div class="update-history-wrap" id="updateHistoryWrap">
       <button type="button" class="update-history-btn" id="updateHistoryBtn" aria-expanded="false" onclick="toggleUpdateHistory(event)" title="View the 10 most recent updates to this study guide">
         Update History ▾
@@ -1359,7 +1359,7 @@
         <ol class="update-history-list" id="updateHistoryList">
           <li class="update-history-item">
             <div class="update-history-meta"><span class="update-history-date">December 23, 2026 (Latest Local Edit)</span><span class="update-history-sha">Working Copy</span></div>
-            <div class="update-history-msg">Rebuilt Section 1D (Choose One Answer) around the embedded Bedrock Converse question screenshot and Side-by-Side Hint 1 &amp; Hint 2 Alignment Table, and standardized the entire study guide to objective third-person technical language with zero personal conjecture.</div>
+            <div class="update-history-msg">Added Section 1E: Dissecting the AWS Developer Professional Question: Choose Two Answers (embedded PrivateLink &amp; IAM Data Perimeter screenshot, Two-Slot Stem X-Ray, Side-by-Side Hint 1 &amp; Hint 2 Alignment Matrix, engine-noun dissection, and reusable Select-TWO blueprint).</div>
           </li>
           <li class="update-history-item">
             <div class="update-history-meta"><span class="update-history-date">November 16, 2026 (6:49 PM)</span><a class="update-history-sha" href="https://github.com/calcomsci/AWS-GenAI-Study-Guide-WIP/commit/09f0915" target="_blank" rel="noopener noreferrer">09f0915</a></div>
@@ -1416,6 +1416,7 @@
         <option value="dissection">1B. Self-Sufficient Question Dissection</option>
         <option value="proof">1C. Proof This Guide Works</option>
         <option value="dissect-choose-one">1D. Dissecting the AWS Developer Professional Question: Choose One Answer</option>
+        <option value="dissect-choose-two">1E. Dissecting the AWS Developer Professional Question: Choose Two Answers</option>
         <option value="pairing">2. Pairing Techniques</option>
         <option value="rag">3. Blueprint &amp; RAG</option>
         <option value="bedrock">4. Bedrock &amp; FMs</option>
@@ -2824,6 +2825,288 @@ Which architecture will meet these requirements with the LEAST operational overh
             <td><strong>"Dedicated GPU instances / custom inference server containers"</strong></td>
             <td>Engineering teams own scaling, patching, and container runtime tuning.</td>
             <td><strong>SageMaker AI Real-Time Endpoints</strong> (only for self-hosted or custom model weights).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== TAB: 1E. Dissecting the AWS Developer Professional Question: Choose Two Answers ==================== -->
+  <section data-section="dissect-choose-two" class="searchable-section">
+    <h2>1E. Dissecting the AWS Developer Professional Question: Choose Two Answers</h2>
+
+    <div class="topic-card">
+      <div class="topic-title">Representative Select-TWO Case Study <span>Zero-Internet PrivateLink Isolation &amp; IAM Data Perimeter (Select TWO)</span></div>
+      <p>Five-choice <strong>Select TWO</strong> questions present <strong>10 possible pairs</strong> (<code>C(5,2) = 10</code>) with <strong>zero partial credit</strong>, while keeping the exact same constant as single-select questions: <strong>3 distractors</strong>. The core trap on Select TWO items is selecting two plausible-sounding options that address the same half of the architecture while leaving the second mandate unresolved. Below is a representative high-difficulty Select TWO security question followed by a letter-by-letter dissection demonstrating how to split the stem into two non-overlapping control slots, align all five options against both criteria, and isolate the winning complementary pair.</p>
+
+      <div class="dissect-screenshot-wrap">
+        <button type="button" class="dissect-screenshot-btn" onclick="openLightbox('screenshots/pe-choose-two-privatelink.jpg', 'Dissected Choose Two Question — Zero-Internet PrivateLink Isolation &amp; VPC Endpoint Policies for Bedrock')" title="Click to open full-resolution lightbox view">
+          <img src="screenshots/pe-choose-two-privatelink.jpg" alt="Screenshot of the AWS AIP-C01 Choose Two Question: Zero-Internet PrivateLink Isolation and IAM Data Perimeter for Amazon Bedrock (Options A–E)" class="dissect-screenshot-img" loading="lazy" />
+          <span class="dissect-screenshot-caption">Click screenshot to open full-resolution zoom</span>
+        </button>
+      </div>
+
+      <div class="proof-question-box">
+        <div class="proof-question-label">Verbatim Question Stem &amp; Choices (As Seen on Screen)</div>
+        <p class="proof-question-text" style="white-space: normal;">A commercial real-estate M&amp;A analytics platform runs containerized workloads on Amazon ECS Fargate inside completely isolated private VPC subnets (no Internet Gateway, no NAT Gateway, and no public egress). Security mandates that: (1) all Amazon Bedrock inference and Knowledge Base API traffic must stay strictly on the AWS private network without ever traversing the public internet, and (2) compromised credentials exfiltrated from the VPC must be cryptographically unable to call Bedrock from external networks or invoke unauthorized AWS accounts' Bedrock resources from inside the VPC. Which TWO network and policy controls must the architect implement? <strong>(Select TWO.)</strong></p>
+        <ul class="dissect-raw-options">
+          <li><strong>A.</strong> Create an Amazon S3 Gateway VPC Endpoint in the private subnets and attach an <code>aws:SourceVpc</code> IAM condition on the ECS task role so Bedrock Runtime and Knowledge Base API calls stay strictly on the AWS private network.</li>
+          <li><strong>B.</strong> Provision Interface VPC Endpoints for <code>bedrock-runtime</code> and <code>bedrock-agent-runtime</code> with Private DNS enabled and a VPC Endpoint Policy restricted to <code>aws:PrincipalOrgID</code> and approved ARNs.</li>
+          <li><strong>C.</strong> Route private ECS subnet egress through an AWS Transit Gateway to a centralized egress VPC with a NAT Gateway and AWS Network Firewall so tasks reach regional Bedrock endpoints without a local IGW.</li>
+          <li><strong>D.</strong> Add an IAM <code>Deny</code> (or strict <code>Allow</code> condition) on the ECS task role requiring <code>aws:SourceVpce</code> to match the PrivateLink VPC Endpoint ID so exfiltrated credentials fail outside the VPC.</li>
+          <li><strong>E.</strong> Attach a VPC Security Group to the ECS Fargate tasks permitting outbound TCP 443 solely to published AWS regional Bedrock IP prefix lists and restrict the ECS task execution trust policy with <code>aws:PrincipalOrgID</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">Step 1: Split the Stem Into Two Non-Overlapping Control Slots <span>Fluff vs. Two-Slot Anchors</span></div>
+      <p>Before scanning Options A–E, candidates should strip out industry narrative padding and split the stem into its <strong>two distinct architectural control slots</strong>. Notice that AWS explicitly enumerates <code>(1)</code> and <code>(2)</code>—and then embeds a subtle two-direction perimeter inside mandate <code>(2)</code>: blocking <strong>external</strong> use of stolen keys (identity-side IAM condition) <em>and</em> blocking calls from <strong>inside the VPC</strong> to unauthorized external AWS accounts (VPC Endpoint Policy).</p>
+
+      <div class="proof-question-box">
+        <div class="proof-question-label">Stem X-Ray — Dimmed = Story Skin to Glide Past • Highlighted = Native Two-Slot Anchors to Catch Verbatim</div>
+        <p class="proof-question-text" style="white-space: normal;"><span class="anchor-fluff">A commercial real-estate M&amp;A analytics platform runs containerized workloads on Amazon ECS Fargate inside</span> <span class="anchor-signal">completely isolated private VPC subnets (no Internet Gateway, no NAT Gateway, and no public egress)</span>. <span class="anchor-fluff">Security mandates that:</span> <span class="anchor-signal">(1) all Amazon Bedrock inference and Knowledge Base API traffic must stay strictly on the AWS private network</span> without ever traversing the public internet, and <span class="anchor-signal">(2) compromised credentials exfiltrated from the VPC must be cryptographically unable to call Bedrock from external networks</span> or invoke <span class="anchor-signal">unauthorized AWS accounts' Bedrock resources from inside the VPC</span>. <span class="anchor-fluff">Which TWO network and policy controls must the architect implement? (Select TWO.)</span></p>
+      </div>
+
+      <div class="formula"><strong>Compressed Two-Slot Spec:</strong><br />
+      <strong>Control 1 (Network Path + Endpoint Perimeter):</strong> Keep Bedrock inference (<code>bedrock-runtime</code>) and KB (<code>bedrock-agent-runtime</code>) API calls strictly off the public internet (zero IGW/NAT) and restrict which AWS accounts/ARNs can be called from inside the VPC.<br />
+      <strong>Control 2 (Identity Credential Binding):</strong> Bind ECS task role credentials to that exact private VPC Endpoint ID (<code>aws:SourceVpce</code>) so exfiltrated keys fail outside the VPC.</div>
+
+      <h3>Every Technical Phrase in This Stem Decoded (Plain-English Translation)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Exact Phrase in the Stem</th>
+            <th>What It Actually Means in Plain English</th>
+            <th>Why It Matters to the Pair</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>commercial real-estate M&amp;A analytics platform</code></td>
+            <td>Industry narrative context ("story skin").</td>
+            <td><strong>Ignore completely.</strong> Keeps focus on network and IAM mechanics.</td>
+          </tr>
+          <tr>
+            <td><code>completely isolated private VPC subnets (no IGW, no NAT Gateway, no public egress)</code></td>
+            <td>Zero path to public IP addresses exists from these subnets.</td>
+            <td><strong>Hard Topology Rule:</strong> eliminates any option relying on public IP prefix lists, NAT Gateways, or centralized internet egress.</td>
+          </tr>
+          <tr>
+            <td><code>Amazon Bedrock inference and Knowledge Base API traffic</code></td>
+            <td>Two distinct Bedrock runtime services: model inference (<code>bedrock-runtime</code>) and Knowledge Base retrieval (<code>bedrock-agent-runtime</code>).</td>
+            <td>Requires AWS PrivateLink <strong>Interface VPC Endpoints</strong> for <em>both</em> service names—never an S3 Gateway Endpoint.</td>
+          </tr>
+          <tr>
+            <td><code>stay strictly on the AWS private network</code></td>
+            <td>All API requests resolve to private ENI IPs inside the VPC over the AWS backbone.</td>
+            <td>Mandates Interface VPC Endpoints with <strong>Private DNS enabled</strong> so standard SDK endpoints resolve privately with zero public hops.</td>
+          </tr>
+          <tr>
+            <td><code>unauthorized AWS accounts' Bedrock resources from inside the VPC</code></td>
+            <td>Prevents a compromised workload inside the VPC from calling an attacker's external AWS account via the private endpoint.</td>
+            <td>Solved on the <strong>resource/endpoint side</strong> by attaching a <strong>VPC Endpoint Policy</strong> restricted to <code>aws:PrincipalOrgID</code> and approved ARNs.</td>
+          </tr>
+          <tr>
+            <td><code>compromised credentials exfiltrated from the VPC ... from external networks</code></td>
+            <td>Prevents stolen temporary IAM role keys from calling Bedrock from an attacker's laptop or external cloud host.</td>
+            <td>Solved on the <strong>identity side</strong> by an IAM condition on the <strong>ECS task role</strong> requiring <code>aws:SourceVpce</code> to match the exact PrivateLink VPCE ID.</td>
+          </tr>
+          <tr>
+            <td><code>ECS task role</code> vs. <code>ECS task execution role</code></td>
+            <td>The <strong>task role</strong> grants permissions to application code calling Bedrock; the <strong>task execution role</strong> only lets the ECS agent pull ECR images and write logs.</td>
+            <td><strong>Classic IAM Trap:</strong> restricting the task <em>execution</em> trust policy does nothing to stop stolen application task-role credentials from invoking Bedrock.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="fact">
+        <span class="label">Select-TWO Exam Discipline (The Split-Before-Scan Rule)</span>
+        On 5-choice Select TWO questions, candidates should identify <strong>Control 1</strong> and <strong>Control 2</strong> <em>before</em> reading the five options. Neither winning answer satisfies the entire stem alone: Control 1 builds the private pipe and endpoint-side boundary, while Control 2 locks the identity keys to that pipe. Any candidate pair where both choices attempt to solve only Control 1—or where either choice breaks a hard constraint—fails automatically because AWS awards zero partial credit.
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">Step 2: Side-by-Side Alignment With Hint 1 &amp; Hint 2 + Pair Verification <span>Two-Slot Alignment Matrix</span></div>
+      <p>This side-by-side matrix maps all five options directly against the four security checks surfaced by <strong>Hint 1</strong> (private Bedrock traffic path + endpoint-side account restriction) and <strong>Hint 2</strong> (IAM credential-to-endpoint binding + zero public internet traversal). Notice the defining visual pattern of a <strong>Select TWO</strong> matrix: <strong>neither Option B nor Option D turns all four columns green alone</strong>—instead, B and D interlock with <strong>zero red failures</strong> to cover all four checks completely, whereas every distractor (A, C, and E) triggers multiple red failures:</p>
+
+      <div class="align-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Bedrock Traffic Path (Hint 1)</th>
+              <th>Endpoint-Side Account Restriction? (Hint 1)</th>
+              <th>IAM Key Binding to Endpoint? (Hint 2)</th>
+              <th>Stays Off Public Internet? (Hint 2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong></td>
+              <td><span class="align-fail">S3 Gateway Endpoint</span> (S3 traffic only)</td>
+              <td><span class="align-fail">No Bedrock Interface Endpoint Policy</span></td>
+              <td><span class="align-fail">Partial</span> (<code>aws:SourceVpc</code> needs a VPCE)</td>
+              <td><span class="align-fail">No</span> (no Bedrock private endpoint exists)</td>
+            </tr>
+            <tr class="align-row-winner">
+              <td><strong>B ✅</strong></td>
+              <td><span class="align-pass">PrivateLink (<code>bedrock-runtime</code>, <code>bedrock-agent-runtime</code>)</span></td>
+              <td><span class="align-pass">Yes</span> (<code>aws:PrincipalOrgID</code> and approved ARNs)</td>
+              <td>Handled by paired IAM task-role policy</td>
+              <td><span class="align-pass">Yes</span> (Private DNS, zero IGW/NAT)</td>
+            </tr>
+            <tr>
+              <td><strong>C</strong></td>
+              <td><span class="align-fail">Transit Gateway to egress NAT Gateway</span></td>
+              <td><span class="align-fail">No Bedrock VPC Endpoint Policy</span></td>
+              <td><span class="align-fail">No credential-to-endpoint IAM binding</span></td>
+              <td><span class="align-fail">No</span> (exits via public NAT IP)</td>
+            </tr>
+            <tr class="align-row-winner">
+              <td><strong>D ✅</strong></td>
+              <td>Enforces calls arriving via PrivateLink VPCE</td>
+              <td>Applies on task-role identity side</td>
+              <td><span class="align-pass">Yes</span> (<code>aws:SourceVpce</code> condition blocks external use)</td>
+              <td><span class="align-pass">Requires matching PrivateLink VPCE ID</span></td>
+            </tr>
+            <tr>
+              <td><strong>E</strong></td>
+              <td><span class="align-fail">Outbound TCP 443 to public prefixes</span></td>
+              <td><span class="align-fail">Task trust policy only, not VPCE</span></td>
+              <td><span class="align-fail">No</span> (trust policy skips API calls)</td>
+              <td><span class="align-fail">No</span> (no IGW/NAT reaches public IPs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula"><strong>Exam-Day Lesson (How to Verify a Select-TWO Pair):</strong> Unlike single-select questions where one row sweeps every column, a valid <strong>Select TWO</strong> pair satisfies two rules simultaneously: (1) <strong>Zero Red Failures</strong> on either selected option, and (2) <strong>100% Combined Column Coverage</strong> when the two rows are stacked together (Option B supplies Columns 1, 2, and 4; Option D supplies Column 3 and reinforces Column 4).</div>
+
+      <h3>Option-by-Option Engine-Noun Breakdown (Why 3 Die and 2 Interlock)</h3>
+      <p>Isolate the exact AWS networking or IAM primitive inside each choice to confirm why A, C, and E fail outright while B and D complete the bidirectional data perimeter:</p>
+
+      <div class="proof-dissection-block">
+        <div class="proof-answer-line">
+          <strong>Verified Correct Pair:</strong>
+          <span class="proof-pill-correct">Option B and Option D</span>
+        </div>
+
+        <ul class="proof-options-list">
+          <li class="proof-option-item eliminate">
+            <strong>❌ Option A (ELIMINATE — Wrong Endpoint Type + Broken Condition):</strong> <em>Create an Amazon S3 Gateway VPC Endpoint in the private subnets and attach an <code>aws:SourceVpc</code> IAM condition on the ECS task role so Bedrock Runtime and Knowledge Base API calls stay strictly on the AWS private network.</em><br />
+            <strong>Engine Noun Decoded:</strong> <code>Gateway VPC Endpoints</code> exist exclusively for <strong>Amazon S3</strong> and <strong>Amazon DynamoDB</strong> (route-table prefix targets)—they never route Amazon Bedrock traffic. Furthermore, the IAM condition key <code>aws:SourceVpc</code> is populated <em>only</em> when a request arrives through a VPC endpoint.<br />
+            <strong>Why It Dies:</strong> Without Bedrock Interface VPC Endpoints, ECS tasks in isolated subnets cannot reach Bedrock privately at all, and <code>aws:SourceVpc</code> never evaluates as intended for Bedrock calls.
+          </li>
+
+          <li class="proof-option-item correct">
+            <strong>✅ Option B (CORRECT — Solves Control 1: Private Network Path + Endpoint-Side Perimeter):</strong> <em>Provision Interface VPC Endpoints for <code>bedrock-runtime</code> and <code>bedrock-agent-runtime</code> with Private DNS enabled and a VPC Endpoint Policy restricted to <code>aws:PrincipalOrgID</code> and approved ARNs.</em><br />
+            <strong>Engine Noun Decoded:</strong> <code>AWS PrivateLink Interface VPC Endpoints</code> place private ENIs inside the VPC subnets for both Bedrock inference (<code>bedrock-runtime</code>) and Knowledge Base retrieval (<code>bedrock-agent-runtime</code>). Enabling <strong>Private DNS</strong> resolves standard AWS SDK hostnames to those private IPs with zero code changes, while the <strong>VPC Endpoint Policy</strong> controls which principals and destination Bedrock ARNs may traverse the endpoint.<br />
+            <strong>Why It Wins Slot 1:</strong> Satisfies Mandate (1) (strictly private traffic, zero IGW/NAT) and the outbound-account half of Mandate (2) (blocks calls from inside the VPC to unauthorized external AWS accounts' Bedrock resources).
+          </li>
+
+          <li class="proof-option-item eliminate">
+            <strong>❌ Option C (ELIMINATE — Violates Zero-Public-Internet Mandate + Missing Identity Binding):</strong> <em>Route private ECS subnet egress through an AWS Transit Gateway to a centralized egress VPC with a NAT Gateway and AWS Network Firewall so tasks reach regional Bedrock endpoints without a local IGW.</em><br />
+            <strong>Engine Noun Decoded:</strong> A <code>Transit Gateway + Centralized Egress VPC + NAT Gateway</code> merely centralizes internet egress into another VPC—traffic still exits to public regional Bedrock endpoints over the public internet via the NAT Gateway's Elastic IP.<br />
+            <strong>Why It Dies:</strong> Directly breaks Mandate (1) (<em>"without ever traversing the public internet"</em>) and adds zero IAM credential binding for Mandate (2).
+          </li>
+
+          <li class="proof-option-item correct">
+            <strong>✅ Option D (CORRECT — Solves Control 2: Identity-Side Credential Binding):</strong> <em>Add an IAM <code>Deny</code> (or strict <code>Allow</code> condition) on the ECS task role requiring <code>aws:SourceVpce</code> to match the PrivateLink VPC Endpoint ID so exfiltrated credentials fail outside the VPC.</em><br />
+            <strong>Engine Noun Decoded:</strong> The global IAM condition key <code>aws:SourceVpce</code> checks the exact VPC Endpoint ID (<code>vpce-...</code>) through which the API call arrived. Placing an explicit <code>Deny</code> when <code>StringNotEquals: { "aws:SourceVpce": "vpce-..." }</code> on the <strong>ECS task role</strong> cryptographically locks those temporary credentials to that single PrivateLink endpoint.<br />
+            <strong>Why It Wins Slot 2:</strong> Directly fulfills the stolen-credential half of Mandate (2)—if task credentials are exfiltrated and invoked from any external network, Bedrock rejects every call immediately.
+          </li>
+
+          <li class="proof-option-item eliminate">
+            <strong>❌ Option E (ELIMINATE — Unreachable Public Route + Wrong IAM Role/Policy Layer):</strong> <em>Attach a VPC Security Group to the ECS Fargate tasks permitting outbound TCP 443 solely to published AWS regional Bedrock IP prefix lists and restrict the ECS task execution trust policy with <code>aws:PrincipalOrgID</code>.</em><br />
+            <strong>Engine Noun Decoded:</strong> Security groups filter traffic but cannot create network routing—in completely isolated private subnets with no IGW or NAT Gateway, outbound TCP 443 to public Bedrock IP prefix lists times out completely. In addition, the <strong>ECS task execution trust policy</strong> governs the ECS service assuming the execution role to pull container images/secrets, not runtime application calls to Bedrock.<br />
+            <strong>Why It Dies:</strong> Fails both Mandate (1) (cannot route privately to Bedrock) and Mandate (2) (leaves exfiltrated task-role credentials unrestricted from external networks).
+          </li>
+        </ul>
+
+        <div class="proof-rule-line">
+          <strong>Why This Pair Elimination Works Without Memorization:</strong> Checking <strong>Endpoint Type</strong> eliminated A (S3 Gateway cannot carry Bedrock), checking <strong>Public Egress</strong> eliminated C (NAT still crosses the public internet), and checking <strong>Isolated Routing &amp; IAM Role Scope</strong> eliminated E—leaving Options B and D as the exact interlocking data perimeter.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">Step 3: The Reusable "Choose Two" Blueprint Extracted From This Question <span>Apply to Any Select TWO</span></div>
+
+      <div class="pipeline-steps">
+        <div class="step-box">
+          <div class="step-num">1. Split Into 2 Control Slots</div>
+          Read the final sentence and numbered mandates to separate <strong>Slot 1</strong> (e.g., network/ingestion/generation) from <strong>Slot 2</strong> (e.g., identity/filtering/validation).
+        </div>
+        <div class="step-box">
+          <div class="step-num">2. Cut All 3 Distractors</div>
+          Eliminate choices that use the wrong AWS endpoint/service type, violate a hard topology or latency rule, or target the wrong IAM/pipeline layer.
+        </div>
+        <div class="step-box">
+          <div class="step-num">3. Reject Same-Slot Overlap</div>
+          Verify the two surviving options do not both solve Slot 1 while leaving Slot 2 uncovered—AWS awards zero partial credit.
+        </div>
+        <div class="step-box">
+          <div class="step-num">4. Verify Interlocking Coverage</div>
+          Confirm each winning option has <strong>zero red failures</strong> and that stacking both rows covers 100% of the stem's mandates.
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 0.85rem;">
+        <div>
+          <h3>Green Flag Pair Signals (From This Question)</h3>
+          <div class="flag-green"><strong><code>"completely isolated private VPC subnets (no IGW, no NAT)"</code> + Bedrock inference &amp; KB</strong> → PrivateLink Interface VPC Endpoints for <em>both</em> <code>bedrock-runtime</code> and <code>bedrock-agent-runtime</code> with Private DNS enabled.</div>
+          <div class="flag-green"><strong><code>"unauthorized AWS accounts' resources from inside the VPC"</code></strong> → Endpoint-side <strong>VPC Endpoint Policy</strong> restricting <code>aws:PrincipalOrgID</code> and approved ARNs.</div>
+          <div class="flag-green"><strong><code>"exfiltrated credentials ... fail from external networks"</code></strong> → Identity-side IAM condition requiring <code>aws:SourceVpce</code> on the <strong>application/task role</strong>.</div>
+        </div>
+        <div>
+          <h3>Red Flag Distractor Traps (From This Question)</h3>
+          <div class="flag-red"><strong><code>S3 Gateway VPC Endpoint</code> for Bedrock traffic</strong> → Gateway endpoints support S3 and DynamoDB only—never Amazon Bedrock.</div>
+          <div class="flag-red"><strong><code>Centralized Egress VPC + NAT Gateway</code> on a "zero public internet" mandate</strong> → Moves the NAT Gateway to another VPC, but traffic still traverses the public internet.</div>
+          <div class="flag-red"><strong><code>Security Group to public prefix lists</code> or <code>task execution trust policy</code></strong> → Security groups cannot route without IGW/NAT, and the execution role trust policy does not govern runtime Bedrock API calls.</div>
+        </div>
+      </div>
+
+      <h3>6 Classic AIP-C01 "Select TWO" Interlocking Pairs to Recognize on Sight</h3>
+      <p>Applying the same two-slot pairing principle used in the PrivateLink scenario above, candidates should recognize these six recurring complementary Select TWO combinations across the AIP-C01 exam:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Exam Scenario Pattern</th>
+            <th>Control Slot 1 (First Answer)</th>
+            <th>Control Slot 2 (Paired Second Answer)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zero-Internet PrivateLink + Data Perimeter</strong></td>
+            <td>Interface VPC Endpoints (<code>bedrock-runtime</code> + <code>bedrock-agent-runtime</code>) with Private DNS + VPC Endpoint Policy (<code>aws:PrincipalOrgID</code>).</td>
+            <td>IAM <code>Deny</code> / strict <code>Allow</code> on the application/task role requiring <code>aws:SourceVpce</code> == VPCE ID.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Tenant RAG Isolation (Ingestion + Query)</strong></td>
+            <td>Attach <code>.metadata.json</code> sidecars (or inline metadata in <code>IngestKnowledgeBaseDocuments</code>) with <code>tenant_id</code> / region attributes.</td>
+            <td>Enforce deterministic <code>vectorSearchConfiguration.filter</code> predicates (<code>andAll</code>/<code>equals</code>) derived from verified JWT/IAM claims at query time.</td>
+          </tr>
+          <tr>
+            <td><strong>Indirect Prompt-Injection Defense-in-Depth</strong></td>
+            <td>Bedrock Guardrails <strong>Prompt Attack</strong> filter (<code>HIGH</code>) scanning untrusted retrieved content before generation.</td>
+            <td>Deterministic server-side allow-listing / authorization + human confirmation inside the action-group Lambda backend.</td>
+          </tr>
+          <tr>
+            <td><strong>Strict Structured JSON / Ledger Accuracy</strong></td>
+            <td>Generation-time <code>Converse</code> <code>toolConfig</code> + forced <code>toolChoice</code> schema contract with strict enums/types.</td>
+            <td>Post-generation deterministic schema/business-rule validator with bounded error-feedback retries and DLQ routing.</td>
+          </tr>
+          <tr>
+            <td><strong>End-to-End GenAI Observability (No Raw PII Logs)</strong></td>
+            <td>OpenTelemetry / AWS X-Ray distributed tracing correlating every hop (API GW → Lambda → KB → <code>Converse</code>).</td>
+            <td>CloudWatch Embedded Metric Format (EMF) structured telemetry logging <code>tenant_id</code>, <code>TTFT</code>, token counts, and guardrail actions without prompt text.</td>
+          </tr>
+          <tr>
+            <td><strong>Real-Time Webhook CMS Sync + Scoped RAG</strong></td>
+            <td>Bedrock Knowledge Base Custom Data Source calling <code>IngestKnowledgeBaseDocuments</code> / <code>DeleteKnowledgeBaseDocuments</code>.</td>
+            <td>Pass inline metadata attributes on ingestion and enforce deterministic retrieval metadata filters at query time.</td>
           </tr>
         </tbody>
       </table>
