@@ -1235,6 +1235,20 @@
         font-size: 0.72rem;
       }
     }
+
+    /* Native Anchor Scanning Highlights (Section 1D+) */
+    .anchor-fluff {
+      color: var(--muted);
+      opacity: 0.72;
+    }
+    .anchor-signal {
+      background: var(--amber-bg);
+      border-bottom: 2px solid var(--accent-bright);
+      padding: 0.04rem 0.22rem;
+      border-radius: 3px;
+      font-weight: 600;
+      color: var(--heading);
+    }
 </style>
 </head>
 <body>
@@ -1262,7 +1276,7 @@
     </div>
     <div class="last-updated-bar">
     <span class="last-updated-badge">Last Updated</span>
-    <span class="last-updated-text" id="lastUpdatedText"><strong id="lastUpdatedDate">November 17, 2026</strong> • <span id="lastUpdatedSummary">Updated Header Subtitle ("Find the Right Decisive Answers and Eliminate Distractors" + GitHub Link) &amp; Added "Update History ▾" Log</span></span>
+    <span class="last-updated-text" id="lastUpdatedText"><strong id="lastUpdatedDate">December 23, 2026</strong> • <span id="lastUpdatedSummary">Added Section 1D: Dissecting the AWS Developer Professional Question: Choose One Answer</span></span>
     <div class="update-history-wrap" id="updateHistoryWrap">
       <button type="button" class="update-history-btn" id="updateHistoryBtn" aria-expanded="false" onclick="toggleUpdateHistory(event)" title="View the 10 most recent updates to this study guide">
         Update History ▾
@@ -1274,8 +1288,8 @@
         </div>
         <ol class="update-history-list" id="updateHistoryList">
           <li class="update-history-item">
-            <div class="update-history-meta"><span class="update-history-date">November 17, 2026 (Latest Local Edit)</span><span class="update-history-sha">Working Copy</span></div>
-            <div class="update-history-msg">Updated header subtitle ("Find the Right Decisive Answers and Eliminate Distractors" + "Return to Hector Perio's Github" link), added "Update History ▾" dropdown log, bolded verbatim official Skill Builder answers in Section 1C, moved 5-Step "Final Pass" recap to bottom of Section 1, and removed Quiz-App heuristics page.</div>
+            <div class="update-history-meta"><span class="update-history-date">December 23, 2026 (Latest Local Edit)</span><span class="update-history-sha">Working Copy</span></div>
+            <div class="update-history-msg">Added Section 1D: Dissecting the AWS Developer Professional Question: Choose One Answer (Study Mode vs. Exam-Day Native Anchor Scanning, 4-Step Strip-to-One-Sentence Method, 4 Classic Distractor Shapes, Letter-by-Letter Bedrock Converse Case Study, and AIP-C01 Jargon-to-Workload Decoder).</div>
           </li>
           <li class="update-history-item">
             <div class="update-history-meta"><span class="update-history-date">November 16, 2026 (6:49 PM)</span><a class="update-history-sha" href="https://github.com/calcomsci/AWS-GenAI-Study-Guide-WIP/commit/09f0915" target="_blank" rel="noopener noreferrer">09f0915</a></div>
@@ -1331,6 +1345,7 @@
         <option value="strategy">1. Exam Strategy &amp; "Cut the Crap" Method</option>
         <option value="dissection">1B. Self-Sufficient Question Dissection</option>
         <option value="proof">1C. Proof This Guide Works</option>
+        <option value="dissect-choose-one">1D. Dissecting the AWS Developer Professional Question: Choose One Answer</option>
         <option value="pairing">2. Pairing Techniques</option>
         <option value="rag">3. Blueprint &amp; RAG</option>
         <option value="bedrock">4. Bedrock &amp; FMs</option>
@@ -2448,6 +2463,293 @@ Which architecture will meet these requirements with the LEAST operational overh
           <strong>How the Guide Proves This:</strong> By applying <strong>Section 2 (Mastering 6-Choice "Select THREE" Questions — The Three-Slot Rule &amp; Triplet #1: Data Lineage, Governance &amp; Audit)</strong>, <strong>Section 1 ("Cut the Crap" 3-Distractor Constant)</strong>, and <strong>Section 8 (AWS Glue Data Catalog &amp; CloudTrail Governance)</strong>.
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB: 1D. Dissecting the AWS Developer Professional Question: Choose One Answer ==================== -->
+  <section data-section="dissect-choose-one" class="searchable-section">
+    <h2>1D. Dissecting the AWS Developer Professional Question: Choose One Answer</h2>
+
+    <div class="topic-card">
+      <div class="topic-title">1. Breaking "Alphabet Soup" Brain Fog: Study Mode vs. Exam-Day Mode <span>Choose One Playbook</span></div>
+      <p>Even if you have worked with AWS for years, Professional-level questions can trigger sudden brain fog when a single sentence stacks five technical concepts inside corporate "story skin." On a <strong>75-question, 180-minute</strong> exam (<strong>2.4 minutes per question</strong>), you cannot afford to swing to either extreme—do <em>not</em> slowly paraphrase every sentence on exam day, and do <em>not</em> passively absorb all the corporate filler either.</p>
+
+      <div class="fact">
+        <span class="label">The Core Shift: Study Mode vs. Exam-Day Mode</span>
+        <strong>Full plain-English translation is a study-time tool</strong> for mapping unfamiliar AWS terms to a clear mental picture <em>once</em>. On <strong>exam day</strong>, switch to <strong>Native Anchor Scanning</strong>: read the raw AWS jargon directly as written while letting your eyes glide straight past the corporate filler. Save the slow rewrite strictly for the small handful of flagged questions where your brain genuinely stalls.
+      </div>
+
+      <h3>Comparing the Three Reading Approaches</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Reading Approach</th>
+            <th>What Your Brain Does</th>
+            <th>Best Used When</th>
+            <th>Main Trade-Off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Full Plain-English Translation</strong></td>
+            <td>Rewrites the entire prompt and options into plain coworker English.</td>
+            <td>Studying unfamiliar services, building mental models, or reviewing missed/flagged questions.</td>
+            <td>Too slow to run on every item under the 2.4-minute exam clock.</td>
+          </tr>
+          <tr>
+            <td><strong>Reading Straight Through (Absorbing Fluff)</strong></td>
+            <td>Gives corporate storytelling and hard technical constraints equal mental weight.</td>
+            <td>Short, direct questions with almost no scenario padding.</td>
+            <td>Clutters working memory and triggers sudden "alphabet soup" brain fog.</td>
+          </tr>
+          <tr>
+            <td><strong>Native Anchor Scanning (Exam-Day Default)</strong></td>
+            <td>Reads raw AWS service/API terms <em>as written</em> while visually skipping story fluff.</td>
+            <td>Primary pass across all 75 questions on exam day.</td>
+            <td>Keeps pace fast and turns dense paragraphs into clean 75/25 eliminations.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>The Two-Pass Emergency Valve (When Fog Hits Mid-Exam)</h3>
+      <div class="pipeline-steps">
+        <div class="step-box">
+          <div class="step-num">Pass 1 • Native Anchor Scan</div>
+          Read AWS terms verbatim, glide past corporate filler, and cut the three clashing engine nouns immediately.
+        </div>
+        <div class="step-box">
+          <div class="step-num">60-Second Bailout Rule</div>
+          If a question still feels like alphabet soup after ~60 seconds, <strong>do not stop to translate it yet</strong>. Flag it, enter your best temporary guess, and protect your clock for unseen questions.
+        </div>
+        <div class="step-box">
+          <div class="step-num">Pass 2 • Selective Translation</div>
+          Drop into the slow 4-step plain-English strip-down <em>only</em> on your small batch of flagged questions once you reach Question 75 and can see your exact remaining time.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">2. The 4-Step "Strip to One Sentence" Method &amp; 4 Classic Distractor Shapes <span>Single-Select Anatomy</span></div>
+      <p>Treat every dense AWS Professional prompt like a noisy requirements ticket written by an over-caffeinated manager. Strip the story down to one 10-word spec <em>before</em> you inspect the options, then test only the main <strong>engine noun</strong> inside each choice against that spec.</p>
+
+      <div class="pipeline-steps">
+        <div class="step-box">
+          <div class="step-num">Step 1 • Read the Final Sentence First</div>
+          Lock onto the problem category before the narrative drags you into the weeds—is this an API refactor, a cost fix, a security guardrail, or a retrieval bottleneck?
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 2 • Cross Out Story Skin, Circle Hard Constraints</div>
+          Drop filler like <em>"international airline," "global retailer,"</em> or <em>"architecture leadership."</em> Keep only words that force an engineering shape: <strong>Clock</strong> (live/streaming vs. async/batch), <strong>Changeability</strong> (via config, zero code edits), <strong>Burden</strong> (least ops, no custom adapters), and <strong>Guardrail</strong> (PII, compliance, residency, cost cap).
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 3 • Compress to One 10-Word Spec</div>
+          Force the stem into <strong>[Timing] + [Job] + [Hard Constraint]</strong>. Example: <em>"Live app needs one shared chat/tool format across three AI vendors."</em> You are no longer decoding AWS prose—you are testing four tools against a nine-word spec.
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 4 • Test the Engine Nouns, Ignore the Adjectives</div>
+          Ignore persuasive filler words (<em>"OpenAI-compatible," "normalized," "scalable"</em>). Pull out the single load-bearing service/API noun in each option and check whether it breaks your clock, shifts maintenance instead of removing it, or overbuilds infrastructure.
+        </div>
+      </div>
+
+      <h3>The 4 Classic "Choose One" Distractor Shapes</h3>
+      <p>On Professional-level single-select questions, all four options sound technically plausible in isolation. Almost every wrong option betrays itself as one of four recurring shapes:</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>1. Wrong Clock</h3><span class="badge badge-nr">Timing Mismatch</span></div>
+          <p>Suggesting an offline/asynchronous batch job (hours turnaround via S3) for a live, customer-facing interactive service—or paying continuously for dedicated always-on capacity on spiky, unpredictable traffic.</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>2. Wrong Layer of Glue</h3><span class="badge badge-nr">Shifted Burden</span></div>
+          <p>Attempting to "solve" a maintenance burden (such as removing per-provider JSON parsers or adapter classes) by moving that exact same fragile translation work into another layer (e.g., hand-coded Apache VTL mapping templates or extra Lambda glue).</p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>3. Overbuilt Infrastructure</h3><span class="badge badge-nr">Ops Bloat</span></div>
+          <p>Putting a serverless API workload onto self-managed GPU instances, custom containers, or custom training pipelines when the prompt gave zero reason to manage servers. <em>(Note: AIP-C01 explicitly places custom model training/advanced ML infrastructure out of scope for app-integration problems.)</em></p>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>4. Solves Yesterday's Constraint</h3><span class="badge badge-nr">Quiet Rule Break</span></div>
+          <p>Choosing a legitimate AWS service that improves security, scale, or unit cost while quietly violating the stem's single hard constraint (latency SLA, zero code changes, proprietary model hosting limits, or single-Region residency).</p>
+        </div>
+      </div>
+
+      <div class="formula"><strong>20-Second Reset Drill:</strong> (1) Cover the options → (2) State your <code>[Timing] + [Job] + [Hard Constraint]</code> spec out loud → (3) Uncover the options and scan strictly for proper nouns (APIs, services, file formats, protocols) → (4) Cross out the three clashing nouns, then read the full sentence of the lone survivor to confirm there is no hidden poison pill at the end.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">3. Letter-by-Letter Worked Dissection: Model-Agnostic Bedrock Integration <span>Live Case Study</span></div>
+      <p>Below is a complete, word-for-word dissection of a dense AIP-C01 <strong>Select ONE</strong> question—showing first how your eye scans it natively on exam day, then unpacking every piece of jargon in the stem and options so you never pause on these terms again.</p>
+
+      <div class="proof-question-box">
+        <div class="proof-question-label">Annotated Stem — Visual Native Anchor Scan (Dimmed = Story Skin to Glide Past • Highlighted = Native Anchors to Catch Verbatim)</div>
+        <p class="proof-question-text" style="white-space: normal;"><span class="anchor-fluff">An international airline's</span> <span class="anchor-signal">flight-rebooking</span> microservice currently calls the Amazon Bedrock <span class="anchor-signal"><code>InvokeModel</code></span> API with <span class="anchor-signal">provider-specific JSON request and response parsers</span> for Anthropic Claude. <span class="anchor-fluff">Architecture leadership now requires the service to</span> <span class="anchor-signal">dynamically switch between Anthropic Claude, Amazon Nova, and Meta Llama</span> models <span class="anchor-signal">via configuration</span>—including <span class="anchor-signal">system prompts, multi-turn message arrays, and function-calling tool definitions</span>—<span class="anchor-signal">without maintaining separate request/response adapter classes</span> per model provider. <span class="anchor-fluff">Which API refactoring should the developer perform? (Select ONE answer.)</span></p>
+      </div>
+
+      <div class="formula"><strong>Compressed 9-Word Spec:</strong> <code>[Live interactive app]</code> + <code>[shared chat/tool format across 3 AI vendors]</code> + <code>[via config, zero adapter classes]</code>.<br />
+      <strong>Native Anchor Strip (Zero Paraphrasing):</strong> <code>flight-rebooking</code> · <code>InvokeModel</code> · <code>provider-specific JSON</code> · <code>dynamically switch (Claude, Nova, Llama) via configuration</code> · <code>system prompts / multi-turn / tool definitions</code> · <code>without... adapter classes</code></div>
+
+      <h3>Step A: Stem Alphabet Soup → Plain-English Decoder (Learn Once, Read Natively Forever)</h3>
+      <p>Ignore <code>"international airline"</code> as fluff—keep <code>"flight-rebooking"</code> strictly for its <strong>Clock</strong> clue: rebooking a flight is a <strong>live, interactive task</strong> expecting an immediate response, never an overnight batch job.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Alphabet Soup in the Stem</th>
+            <th>Plain-English Translation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>microservice</code></td>
+            <td>A single backend service handling live requests (here, flight rebooking).</td>
+          </tr>
+          <tr>
+            <td><code>InvokeModel</code> API</td>
+            <td>Bedrock's original "pass-through" call: you send raw, provider-specific JSON and get raw, provider-specific JSON back.</td>
+          </tr>
+          <tr>
+            <td><code>provider-specific JSON request and response parsers</code></td>
+            <td>Custom translator code written for one AI vendor's unique field names (e.g., Claude expects <code>anthropic_version</code> and <code>max_tokens</code>, while Amazon Nova uses <code>inferenceConfig</code> with <code>maxTokens</code> and a different content layout).</td>
+          </tr>
+          <tr>
+            <td><code>dynamically switch... via configuration</code></td>
+            <td>Swap which AI model answers by flipping a single config value (like <code>modelId</code>), without rewriting or redeploying application code.</td>
+          </tr>
+          <tr>
+            <td><code>system prompts</code></td>
+            <td>Behind-the-scenes behavioral instructions telling the model its role (e.g., <em>"You are a rebooking assistant"</em>).</td>
+          </tr>
+          <tr>
+            <td><code>multi-turn message arrays</code></td>
+            <td>Back-and-forth chat history where the application sends the ordered list of prior turns with each call.</td>
+          </tr>
+          <tr>
+            <td><code>function-calling tool definitions</code></td>
+            <td>Structured schemas telling the model which external backend functions it can ask your app to invoke (such as looking up open seats).</td>
+          </tr>
+          <tr>
+            <td><code>adapter classes</code></td>
+            <td>Extra wrapper code you must write and maintain—one new pair of input/output wrappers for every new model vendor you plug in.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Step B: Unpacking the Engine Nouns Inside All 4 Options</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Option Engine Noun</th>
+            <th>What This AWS Capability Actually Is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Amazon Bedrock <code>Converse</code> / <code>ConverseStream</code> &amp; <code>toolConfig</code></strong></td>
+            <td>Bedrock's unified chat/messaging interface—one standardized request and response schema across supported chat models (<code>Converse</code> returns one complete response; <code>ConverseStream</code> streams tokens incrementally). System instructions go in <code>system</code>, chat history in <code>messages</code>, tool definitions in <code>toolConfig</code>, and swapping providers happens via <code>modelId</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Amazon SageMaker AI Real-Time Endpoints + DJL Serving</strong></td>
+            <td>Self-managed model hosting on dedicated GPU instances you provision, configure, and autoscale. <strong>DJL Serving</strong> (Deep Java Library) is an open-source Java model server in AWS Large Model Inference (LMI) containers fronting engines like <code>vLLM</code> or <code>TensorRT-LLM</code> to serve model weight files you own (S3 / Hugging Face)—not serverless API access to proprietary Bedrock models.</td>
+          </tr>
+          <tr>
+            <td><strong>Amazon API Gateway REST API Mapping Templates (Apache VTL)</strong></td>
+            <td>A middleware layer where you write hand-coded transformation scripts in Velocity Template Language (VTL) using JSONPath expressions (<code>$input</code>, <code>#set</code>) to reshape JSON payloads without Lambda. Subject to hard REST API limits—including a <strong>300 KB</strong> template/mapping limit and a <strong>29-second</strong> execution timeout.</td>
+          </tr>
+          <tr>
+            <td><strong>Amazon Bedrock Batch Inference + S3 JSONL</strong></td>
+            <td>An offline, asynchronous bulk job (<code>CreateModelInvocationJob</code>) that cuts on-demand token cost by ~50%. You upload JSONL files (one JSON object per line with <code>recordId</code> and provider-specific <code>modelInput</code>) to S3, wait hours (up to 24+ hours) for results to land in parallel out of order, and stitch outputs back via <code>recordId</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Step C: Option-by-Option Dissection &amp; 3-Distractor Elimination</h3>
+      <div class="proof-dissection-block">
+        <div class="proof-answer-line">
+          <strong>Verified Correct Answer:</strong>
+          <span class="proof-pill-correct">Option B</span>
+        </div>
+        <ul class="proof-options-list">
+          <li class="proof-option-item eliminate"><strong>❌ Option A (ELIMINATE — Overbuilt Infrastructure + Impossible Hosting):</strong> <em>Deploy Anthropic Claude, Amazon Nova, and Meta Llama behind Amazon SageMaker AI Real-Time Endpoints wrapped in an OpenAI-compatible DJL Serving container.</em> Self-hosting dedicated GPU containers creates massive ops overhead when you only need serverless API calls—and proprietary models like Anthropic Claude and Amazon Nova cannot be downloaded and self-hosted on SageMaker endpoints in the first place.</li>
+          <li class="proof-option-item correct"><strong>✅ Option B (CORRECT — Native 1-to-1 Architectural Match):</strong> <em>Migrate from <code>InvokeModel</code> to Amazon Bedrock <code>Converse</code> and <code>ConverseStream</code> using a standardized message, system prompt, and <code>toolConfig</code> schema.</em> Directly satisfies every constraint simultaneously: live real-time/streaming latency, unified schema for <code>system</code> + <code>messages</code> + <code>toolConfig</code>, dynamic switching across Claude, Nova, and Llama by swapping <code>modelId</code> via config, and zero custom adapter classes.</li>
+          <li class="proof-option-item eliminate"><strong>❌ Option C (ELIMINATE — Wrong Layer of Glue):</strong> <em>Retain <code>InvokeModel</code> and place Amazon API Gateway REST API mapping templates (Apache VTL) in front of Bedrock to translate each provider's JSON payload format.</em> Violates the core constraint by relocating the exact same fragile per-provider translation burden into brittle VTL templates (with 300 KB and 29-second API Gateway caps) instead of eliminating it.</li>
+          <li class="proof-option-item eliminate"><strong>❌ Option D (ELIMINATE — Wrong Clock + Still Provider-Specific):</strong> <em>Route flight-rebooking requests through Amazon Bedrock Batch Inference jobs with a shared S3 JSONL schema so Bedrock normalizes provider response formats.</em> Batch Inference is offline and asynchronous (hours of turnaround), immediately breaking live interactive flight rebooking—and S3 JSONL <code>modelInput</code> records still use provider-specific payload formats.</li>
+        </ul>
+        <div class="proof-rule-line">
+          <strong>Takeaway for Any "Choose One" Question:</strong> Notice how you never had to memorize this specific airline story. Checking <strong>Clock</strong> killed D, checking <strong>Shifted Glue</strong> killed C, and checking <strong>Overbuilt Infrastructure / Proprietary Models</strong> killed A—leaving Option B standing unopposed.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title">4. Green/Red Flag Signals &amp; Reusable AIP-C01 Jargon-to-Workload Decoder <span>Quick Reference</span></div>
+
+      <div class="grid-2">
+        <div>
+          <h3>Green Flag Keywords (Signals to Lock Onto)</h3>
+          <div class="flag-green"><strong><code>"dynamically switch between [multiple providers] via configuration"</code></strong> → Points to provider-agnostic / unified interface patterns (<code>Converse</code> + config-driven <code>modelId</code>) rather than vendor-locked code.</div>
+          <div class="flag-green"><strong><code>"system prompts"</code>, <code>"multi-turn message arrays"</code>, <code>"function-calling tool definitions"</code></strong> → Signals conversational / agentic message workloads rather than stateless single-shot blob calls.</div>
+          <div class="flag-green"><strong><code>"without maintaining separate request/response adapter classes"</code></strong> → Screams eliminate hand-rolled translation code and favor native standardization.</div>
+          <div class="flag-green"><strong>Live customer-facing service (e.g., <code>"flight-rebooking microservice"</code>)</strong> → Forces real-time synchronous or streaming inference.</div>
+        </div>
+        <div>
+          <h3>Red Flag Keywords (Immediate Architectural Mismatches)</h3>
+          <div class="flag-red"><strong><code>Batch Inference</code> / <code>S3 JSONL</code> on an interactive workflow</strong> → Offline asynchronous bulk job (hours of latency, file-in/file-out via S3) built for bulk document processing and evals where nobody is waiting.</div>
+          <div class="flag-red"><strong><code>Apache VTL</code> / <code>mapping templates</code> for multi-provider LLM schemas</strong> → Shifts maintenance burden instead of removing it; forces fragile per-provider translation scripts inside a template engine with size/timeout caps.</div>
+          <div class="flag-red"><strong>Self-hosted <code>SageMaker AI</code> + <code>DJL Serving</code> for serverless multi-vendor switching</strong> → Built for hosting model artifacts you own/control on dedicated GPU instances—heavy ops bloat (and invalid for closed proprietary models) when managed Bedrock APIs fit.</div>
+        </div>
+      </div>
+
+      <h3>Reusable AIP-C01 Jargon-to-Workload Decoder</h3>
+      <p>Drill these eight recurring phrases during study mode until reading the left column triggers the right column natively with zero pause:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Dense Exam Phrasing ("Alphabet Soup")</th>
+            <th>Plain-English Workload</th>
+            <th>Typical AWS Signal / Contrast</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>"Switch models/providers without code changes / via configuration"</strong></td>
+            <td>Decouple app code from one hardcoded model ID.</td>
+            <td><strong>Bedrock <code>Converse</code></strong> + config-driven routing (e.g., AWS AppConfig, Lambda, or API Gateway patterns).</td>
+          </tr>
+          <tr>
+            <td><strong>"Lower cost on repeated long system prompts / tool schemas"</strong></td>
+            <td>Stop paying full price to resend the same static prefix every turn.</td>
+            <td><strong>Prompt Caching</strong> (place stable <code>tools</code> → <code>system</code> → <code>messages</code> prefix first; on-demand inference, not batch).</td>
+          </tr>
+          <tr>
+            <td><strong>"Cut cost ~50% on bulk summaries, evals, or overnight classification"</strong></td>
+            <td>Nobody is waiting live for an instant answer.</td>
+            <td><strong>Batch Inference</strong> (async S3 JSONL files in/out, 24–168 hour job timeout).</td>
+          </tr>
+          <tr>
+            <td><strong>"Predictable, steady, mission-critical capacity on a custom/single model"</strong></td>
+            <td>Reserve a guaranteed throughput lane and pay continuously.</td>
+            <td><strong>Provisioned Throughput</strong> (hourly commitment per model unit, custom/dedicated capacity) or <strong>Reserved</strong> tiers.</td>
+          </tr>
+          <tr>
+            <td><strong>"Send simple prompts to a cheap model, hard ones to a strong one"</strong></td>
+            <td>Automatic complexity-based tiering inside a model family.</td>
+            <td><strong>Intelligent Prompt Routing</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>"Cheaper vector storage without a high monthly minimum"</strong></td>
+            <td>Avoid paying an always-on indexing floor for small/moderate RAG.</td>
+            <td><strong>Amazon S3 Vectors</strong> vs. OpenSearch Serverless (which carries roughly a $350/month OCU floor).</td>
+          </tr>
+          <tr>
+            <td><strong>"Automatic failover / peak burst capacity across Regions"</strong></td>
+            <td>Extra routing availability—with an explicit pricing trade-off.</td>
+            <td><strong>Cross-Region Inference</strong> (note the ~10% token surcharge on cross-Region routing).</td>
+          </tr>
+          <tr>
+            <td><strong>"Dedicated GPU instances / custom inference server containers"</strong></td>
+            <td>You own scaling, patching, and container runtime tuning.</td>
+            <td><strong>SageMaker AI Real-Time Endpoints</strong> (heavy ops compared to serverless Bedrock APIs; only for self-hosted/custom weights).</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
